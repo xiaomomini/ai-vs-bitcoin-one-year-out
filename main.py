@@ -1,8 +1,7 @@
 import os
+from pathlib import Path
 
-entry_line = "AI frees 52 paid hours per clerk yearly; paper mountains buckle, so AI stocks beat Bitcoin by December 2027 as margins widen."
-output_dir = os.environ["ENTRY_OUTPUT_DIR"] if "ENTRY_OUTPUT_DIR" in os.environ else "/output"
-
-os.makedirs(output_dir, exist_ok=True)
-with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8", newline="\n") as entry_file:
-    entry_file.write(entry_line + "\n")
+line = "AI frees 52 hours yearly per $60k clerk, $1,500 in the till; so AI stocks beat Bitcoin by December 2027 as margins widen."
+output_dir = Path(os.environ.get("ENTRY_OUTPUT_DIR") or "/output")
+output_dir.mkdir(parents=True, exist_ok=True)
+(output_dir / "entry.txt").write_text(line + "\n", encoding="utf-8")
